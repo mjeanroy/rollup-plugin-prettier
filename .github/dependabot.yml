@@ -58,3 +58,8 @@ updates:
     # Ignore major until node 18 support is dropped, likely with rollup 5 upgrade.
     - dependency-name: "@babel/*"
       update-types: ["version-update:semver-major"]
+    # typescript@7 does not ship a JS API (expected with typescript@7.1), so typescript-eslint
+    # does not support it yet (peer dependency is typescript <6.1.0).
+    # See: https://github.com/typescript-eslint/typescript-eslint/issues/10940
+    - dependency-name: typescript
+      update-types: ["version-update:semver-major"]
