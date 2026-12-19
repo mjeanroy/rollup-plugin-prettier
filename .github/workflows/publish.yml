@@ -79,7 +79,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
       - name: Publish (test)
-        run: pnpm stage publish --dry-run --no-git-checks
+        run: pnpm stage publish --dry-run --no-git-checks --ignore-scripts
       - name: Publish (staged)
         if: inputs.dry_run == false
-        run: pnpm stage publish --no-git-checks --provenance
+        run: pnpm stage publish --no-git-checks --ignore-scripts --provenance
