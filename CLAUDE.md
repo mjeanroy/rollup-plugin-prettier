@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-`rollup-plugin-prettier` is a Rollup plugin that runs prettier on the final bundle (`renderChunk` hook). It supports a wide range of peer versions — prettier `^1 || ^2 || ^3` and rollup `^1 || ^2 || ^3 || ^4` — so code in `src/` must stay compatible with all of them (e.g. `prettier.resolveConfig` vs `resolveConfigSync`, and `prettier.format` being sync in v1/v2 but async in v3, hence the `Promise.resolve(...)` wrapping).
+`rollup-plugin-prettier` is a Rollup plugin that runs prettier on the final bundle (`renderChunk` hook). It supports a wide range of peer versions — prettier `^1 || ^2 || ^3` and rollup `^1 || ^2 || ^3 || ^4 || ^5` — so code in `src/` must stay compatible with all of them (e.g. `prettier.resolveConfig` vs `resolveConfigSync`, and `prettier.format` being sync in v1/v2 but async in v3, hence the `Promise.resolve(...)` wrapping).
 
 ## Commands
 
@@ -42,7 +42,7 @@ Jasmine with `failSpecWithNoExpectations: true`. `test/index.spec.js` and `test/
 
 ## Compatibility
 
-- CI (`.github/workflows/build.yml`) runs `pnpm test` on Node 18–26 across Windows, Linux and macOS, with Node installed by `actions/setup-node` and pnpm by `pnpm/setup` (self-contained binary, since pnpm 11 itself needs Node >= 22.13): code in `scripts/` must handle Windows paths (use `path.join`, normalize to forward slashes where Jasmine/ESLint expect them).
+- CI (`.github/workflows/build.yml`) runs `pnpm test` on Node 22–26 (rollup 5 requires >= 22.22.0) across Windows, Linux and macOS, with Node installed by `actions/setup-node` and pnpm by `pnpm/setup` (self-contained binary, since pnpm 11 itself needs Node >= 22.13): code in `scripts/` must handle Windows paths (use `path.join`, normalize to forward slashes where Jasmine/ESLint expect them).
 - `dist/` is transpiled by Babel targeting Node 14. (`engines` in `package.json` still says `>=6`, which is stale.)
 
 ## Release & publishing
