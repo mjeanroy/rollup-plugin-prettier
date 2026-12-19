@@ -24,8 +24,7 @@
     "release": "gulp release:minor",
     "release:patch": "gulp release:patch",
     "release:minor": "gulp release:minor",
-    "release:major": "gulp release:major",
-    "changelog": "gulp changelog"
+    "release:major": "gulp release:major"
   },
   "keywords": [
     "rollup",
@@ -56,7 +55,6 @@
     "fancy-log": "2.0.0",
     "globalthis": "1.0.4",
     "gulp": "5.0.1",
-    "gulp-conventional-changelog": "5.0.0",
     "jasmine": "7.1.0",
     "jasmine-core": "7.1.0",
     "lodash.startswith": "4.2.1",

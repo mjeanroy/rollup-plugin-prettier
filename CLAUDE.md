@@ -22,7 +22,7 @@ Package manager is pnpm (see `pnpm-workspace.yaml`, pnpm 12, version pinned in t
   ```sh
   pnpm run test:unit --file test/index.spec.js --filter "should run prettier"
   ```
-- Releases: `pnpm run release:{patch,minor,major}` (runs full test first); `pnpm run changelog`.
+- Releases: `pnpm run release:{patch,minor,major}` (runs full test first). `CHANGELOG.md` is written by hand: human-readable entries per version, dependency bumps summarized as a single "Dependency upgrades" line.
 
 The `--file` / `--filter` flags are parsed by `scripts/cli/index.js` (`readCliOptions`), shared by the lint and test tasks; paths may be absolute or relative to the project root.
 
@@ -55,4 +55,4 @@ Jasmine with `failSpecWithNoExpectations: true`. `test/index.spec.js` and `test/
 
 - Every source/script file starts with the MIT license header block; keep it on new files.
 - `console` is restricted to `warn`/`error` by ESLint.
-- Commits follow conventional-commit style (changelog is generated from them).
+- Commits follow conventional-commit style.
