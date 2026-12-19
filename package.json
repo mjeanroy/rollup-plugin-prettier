@@ -41,9 +41,9 @@
     "magic-string": "0.30.21"
   },
   "devDependencies": {
-    "@babel/core": "7.29.17",
-    "@babel/parser": "7.29.18",
-    "@babel/preset-env": "7.29.17",
+    "@babel/core": "7.29.20",
+    "@babel/parser": "7.29.20",
+    "@babel/preset-env": "7.29.20",
     "@babel/register": "7.29.17",
     "@rollup/plugin-babel": "7.2.1",
     "@typescript-eslint/eslint-plugin": "8.76.0",
