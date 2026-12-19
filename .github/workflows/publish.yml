@@ -1,7 +1,7 @@
 ##
 # The MIT License (MIT)
 #
-# Copyright (c) 2016-2023 Mickael Jeanroy
+# Copyright (c) 2017-2026 Mickael Jeanroy
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -37,13 +37,15 @@ on:
         type: boolean
         default: true
 
-permissions:
-  id-token: write  # Required for OIDC
-  contents: read
+permissions: {}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: publish
+    permissions:
+      contents: read
+      id-token: write  # Required for OIDC
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         name: Checkout
@@ -56,26 +58,28 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-          registry-url: 'https://registry.npmjs.org'
-      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
         name: Set up PNPM
         with:
           version: 12.23.0
-          cache: false
-          install: false
           node-version-file: false
+          install: false
+          cache: false
       - name: Fetch all tags
         run: |
           git fetch --prune --unshallow --tags
           git tag --list --sort=committerdate
       - name: Checkout tag
-        run: git checkout "${VERSION}"
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid version: $VERSION (expected vX.Y.Z)"; exit 1; }
+          git checkout "refs/tags/${VERSION}"
+          test -f dist/index.js || { echo "dist/index.js is missing in ${VERSION}"; exit 1; }
+          PKG_VERSION="v$(node -p "require('./package.json').version")"
+          [ "$PKG_VERSION" = "$VERSION" ] || { echo "package.json version ($PKG_VERSION) does not match ${VERSION}"; exit 1; }
         env:
           VERSION: ${{ inputs.version }}
-      - name: pnpm install
-        run: pnpm install
       - name: Publish (test)
-        run: NODE_AUTH_TOKEN="" pnpm publish --dry-run --no-git-checks
-      - name: Publish
+        run: pnpm stage publish --dry-run --no-git-checks
+      - name: Publish (staged)
         if: inputs.dry_run == false
-        run: NODE_AUTH_TOKEN="" pnpm publish --no-git-checks --provenance
+        run: pnpm stage publish --no-git-checks --provenance

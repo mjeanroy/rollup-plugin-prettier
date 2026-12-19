@@ -1,7 +1,7 @@
 ##
 # The MIT License (MIT)
 #
-# Copyright (c) 2016-2023 Mickael Jeanroy
+# Copyright (c) 2017-2026 Mickael Jeanroy
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -27,6 +27,11 @@ name: Release
 on:
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: "Dry run"
+        required: true
+        type: boolean
+        default: true
       version:
         description: "Release version"
         required: true
@@ -35,19 +40,15 @@ on:
           - patch
           - minor
           - major
-      dry_run:
-        description: "Dry run"
-        required: true
-        type: boolean
-        default: true
 
 permissions:
   contents: write
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/release/')
     runs-on: ubuntu-latest
-    environment: ssh-signin
+    environment: release
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         name: Checkout
@@ -59,13 +60,13 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
         name: Set up PNPM
         with:
           version: 12.23.0
-          cache: false
-          install: false
           node-version-file: false
+          install: false
+          cache: false
       - name: Install
         run: pnpm install
       - name: Test
@@ -88,7 +89,7 @@ jobs:
         run: |
           git log -n5 --oneline
           git tag --sort=-creatordate
-      - name: git push --dry-run
+      - name: git push (dry-run)
         run: |
           git push --dry-run origin "${REF_NAME}"
           git push --dry-run --tags
