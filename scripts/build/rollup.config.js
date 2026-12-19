@@ -22,9 +22,6 @@
  * SOFTWARE.
  */
 
-// Required with prettier >= 2.3.0 with node 11
-require('globalthis').shim();
-
 const path = require('node:path');
 const fs = require('node:fs');
 const prettier = require('prettier');

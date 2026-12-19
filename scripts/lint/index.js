@@ -69,13 +69,6 @@ function lintCli() {
  * @return {Promise<void>} A promise resolved when lint succeeds, rejected otherwise.
  */
 function runEslint(inputs, errorOnUnmatchedPattern) {
-  const nodeVersion = process.versions.node;
-  const major = Number(nodeVersion.split('.')[0]);
-  if (major <= 14) {
-    log.debug(`Skipping ESLint because of node version compatibility (currenly in used: ${nodeVersion})`);
-    return Promise.resolve();
-  }
-
   log.debug('Linting files: ');
 
   inputs.forEach((f) => {

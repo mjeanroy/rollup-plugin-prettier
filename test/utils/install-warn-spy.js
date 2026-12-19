@@ -22,8 +22,6 @@
  * SOFTWARE.
  */
 
-import startsWith from 'lodash.startswith';
-
 /**
  * Install smart `console.warn` spy.
  *
@@ -33,7 +31,7 @@ export function installWarnSpy() {
   const { warn } = console;
 
   spyOn(console, 'warn').and.callFake((msg, ...args) => {
-    if (!startsWith(msg, '[rollup-plugin-prettier]')) {
+    if (!String(msg).startsWith('[rollup-plugin-prettier]')) {
       warn(msg, ...args);
     }
   });
